@@ -849,6 +849,18 @@ nav, .ritual-btn, .dm-btn, .big3-card, .ceo-suggestion, .dump-task, .cb-card, .c
 /* ═══════════════════════════════════════════════════════
    CEO RECURRING TASK GRID
    ═══════════════════════════════════════════════════════ */
+.daily-habits{margin-bottom:18px}
+.daily-habit-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.daily-habit-button{
+  display:flex;align-items:center;justify-content:center;gap:6px;min-height:54px;
+  padding:8px;border:1px solid var(--border);border-radius:var(--r);background:var(--white);
+  color:var(--text);font:inherit;font-size:13px;font-weight:700;line-height:1.25;cursor:pointer;
+}
+.daily-habit-button:focus-visible{outline:2px solid var(--pk-deep);outline-offset:2px}
+.daily-habit-button[aria-pressed="true"]{background:var(--gn-s);border-color:var(--gn);color:#214e35}
+.daily-habit-check{flex:none;visibility:hidden}
+.daily-habit-button[aria-pressed="true"] .daily-habit-check{visibility:visible}
+@media(max-width:480px){.daily-habit-button{flex-direction:column;gap:2px;padding:6px 4px;font-size:12px}}
 .ceo4-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}
 @media(max-width:600px){.ceo4-grid{grid-template-columns:1fr}}
 .ceo4-card{border-radius:var(--r);padding:16px 18px;border:2px solid;box-shadow:var(--shadow);position:relative;transition:all .18s;cursor:pointer}
@@ -1152,6 +1164,15 @@ h1{font-size:clamp(28px,4vw,40px);letter-spacing:-1.2px;margin:5px 0 10px}h2{fon
     </div>
   </div>
 
+
+  <section class="daily-habits" aria-labelledby="daily-habits-title">
+    <h2 class="cs-section-lbl" id="daily-habits-title">Daily Habits</h2>
+    <div class="daily-habit-buttons" id="daily-habit-buttons">
+      <button class="daily-habit-button" type="button" data-habit="spanishPractice" aria-pressed="false"><span>Spanish practice</span><span class="daily-habit-check" aria-hidden="true">✓</span></button>
+      <button class="daily-habit-button" type="button" data-habit="newConvosAndClearDms" aria-pressed="false"><span>New convos &amp; clear DMs</span><span class="daily-habit-check" aria-hidden="true">✓</span></button>
+      <button class="daily-habit-button" type="button" data-habit="moveMyBody" aria-pressed="false"><span>Move my body</span><span class="daily-habit-check" aria-hidden="true">✓</span></button>
+    </div>
+  </section>
 
   <!-- Daily recurring tasks with independent platform checks -->
   <div class="cs-section-lbl" id="cs-task-heading" style="margin-top:0">Today's Focus · 3 tasks</div>
@@ -2269,11 +2290,23 @@ function monthTotal(off){ return pastMonthDates(off).reduce((a,d)=>a+HABITS.filt
 function hStreak(hid){ let n=0; const d=new Date(TODAY); while(true){const k=dk(d);if(hDay(k)[hid]){n++;d.setDate(d.getDate()-1);}else break;} return n; }
 function longestMoStreak(off){ const t=dk(TODAY); let best=0,cur=0; allMonthDates(off).filter(d=>d<=t).forEach(d=>{if(dayPct(d)===100){cur++;if(cur>best)best=cur;}else cur=0;}); return best; }
 
-function toggleHabit(hid){
-  const k=dk(TODAY); if(!S.habits)S.habits={}; if(!S.habits[k])S.habits[k]={};
-  S.habits[k][hid]=!S.habits[k][hid]; save();
-  renderCEO();
+const dailyHabitButtons = document.querySelectorAll('#daily-habit-buttons [data-habit]');
+
+function renderDailyHabits() {
+  const completed = hDay(dk(new Date()));
+  dailyHabitButtons.forEach(button => {
+    button.setAttribute('aria-pressed', String(completed[button.dataset.habit] === true));
+  });
 }
+
+dailyHabitButtons.forEach(button => button.addEventListener('click', () => {
+  const dateKey = dk(new Date());
+  const completed = S.habits[dateKey] ??= {};
+  const habit = button.dataset.habit;
+  completed[habit] = !completed[habit];
+  save();
+  renderDailyHabits();
+}));
 
 // Per-habit monthly % bars — used in Monthly Review ("percentage trackers")
 function renderHabitBars(el, off){
@@ -3993,13 +4026,18 @@ function renderCEOMonthlyProjects() {
   });
   if(!list.children.length){const empty=document.createElement('p');empty.className='ceo-project-empty';empty.textContent='Choose your projects in Monthly, then add this week’s actions in Weekly.';list.appendChild(empty);}
 }
-// A home-screen app can stay open overnight: refresh this card on return and rollover.
-window.addEventListener('focus',()=>renderCEOMonthlyProjects());
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderCEOMonthlyProjects();});
-setInterval(()=>{if(!document.hidden)renderCEOMonthlyProjects();},60000);
+function refreshCEODateCards() {
+  renderCEOMonthlyProjects();
+  renderDailyHabits();
+}
+
+// A home-screen app can stay open overnight: refresh date-based cards on return and rollover.
+window.addEventListener('focus', refreshCEODateCards);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshCEODateCards(); });
+setInterval(() => { if (!document.hidden) refreshCEODateCards(); }, 60000);
 
 function renderCEO() {
-  renderCEOMonthlyProjects();
+  refreshCEODateCards();
   const hr   = new Date().getHours();
   const name  = S.settings?.name ? `, ${S.settings.name}` : '';
 
