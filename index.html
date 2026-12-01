@@ -493,8 +493,8 @@ header { padding-top:env(safe-area-inset-top,0px); height:calc(58px + env(safe-a
 main { padding-bottom:calc(20px + env(safe-area-inset-bottom,0px)); }
 
 /* Prevent text selection on tap / double-tap zoom on UI elements */
-nav, .ritual-btn, .dm-btn, .big3-card, .ceo-suggestion, .dump-task, .cb-card, .cb-mini,
-.dump-fchip, .cb-fchip, .dump-arc-btn, .cb-done-btn, .habit-item { -webkit-user-select:none; user-select:none; }
+nav, .ritual-btn, .dm-btn, .big3-card, .ceo-suggestion, .cb-card, .cb-mini,
+.cb-fchip, .cb-done-btn, .habit-item { -webkit-user-select:none; user-select:none; }
 
 /* iOS install hint */
 .ios-hint { display:none; align-items:center; gap:10px; background:var(--pk-bg); border:1px solid var(--pk-s); border-radius:var(--rs); padding:10px 14px; margin:10px 14px 0; font-size:12px; color:var(--pk-deep); font-weight:600; line-height:1.4; }
@@ -503,7 +503,6 @@ nav, .ritual-btn, .dm-btn, .big3-card, .ceo-suggestion, .dump-task, .cb-card, .c
 
 /* Larger tap targets on mobile for small buttons */
 @media (max-width:640px) {
-  .dump-tbtn { width:32px; height:32px; }
   .ceo-dismiss { width:28px; height:28px; }
   .big3-section-title { font-size:10px; }
   .cb-bank-grid { grid-template-columns:1fr; }
@@ -785,68 +784,6 @@ nav, .ritual-btn, .dm-btn, .big3-card, .ceo-suggestion, .dump-task, .cb-card, .c
 .cb-bank-empty{text-align:center;color:var(--text3);font-size:13px;padding:30px 0;grid-column:1/-1}
 
 /* ═══════════════════════════════════════════════════════
-   BRAIN DUMP & TO-DO
-   ═══════════════════════════════════════════════════════ */
-.dump-capture{background:var(--white);border:2px solid var(--pk-s);border-radius:var(--r);padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
-.dump-input-row{display:flex;gap:8px;margin-bottom:10px;align-items:stretch}
-.dump-main-input{flex:1;border:1.5px solid var(--border);border-radius:var(--rs);padding:10px 14px;font-size:14px;font-family:inherit;color:var(--text);background:var(--bg);outline:none;transition:border-color .15s,box-shadow .15s}
-.dump-main-input:focus{border-color:var(--pk);background:var(--white);box-shadow:0 0 0 3px rgba(200,100,132,.09)}
-.dump-main-input::placeholder{color:var(--text3)}
-.dump-add-btn{padding:0 20px;border-radius:var(--rs);border:none;background:var(--pk);color:white;font-size:13px;font-weight:700;cursor:pointer;transition:opacity .15s;white-space:nowrap}
-.dump-add-btn:hover{opacity:.85}
-.dump-meta-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.dump-sel{border:1.5px solid var(--border);border-radius:var(--rs);padding:7px 10px;font-size:12px;font-family:inherit;color:var(--text2);background:var(--white);outline:none;cursor:pointer;transition:border-color .15s}
-.dump-sel:focus{border-color:var(--pk)}
-
-.dump-controls{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
-.dump-search-wrap{position:relative;flex:1;min-width:160px}
-.dump-search-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:13px;pointer-events:none;color:var(--text3)}
-.dump-search{width:100%;border:1.5px solid var(--border);border-radius:var(--rs);padding:7px 12px 7px 30px;font-size:13px;font-family:inherit;color:var(--text);background:var(--bg);outline:none;transition:border-color .15s}
-.dump-search:focus{border-color:var(--pk);background:var(--white)}
-.dump-filter-chips{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
-.dump-fchip{padding:5px 11px;border-radius:20px;border:1.5px solid var(--border);font-size:11px;font-weight:700;cursor:pointer;color:var(--text2);background:var(--white);transition:all .15s;white-space:nowrap}
-.dump-fchip:hover{border-color:var(--pk);color:var(--pk)}
-.dump-fchip.active{color:white;border-color:transparent}
-.dump-sort-sel{border:1.5px solid var(--border);border-radius:var(--rs);padding:7px 10px;font-size:12px;font-family:inherit;color:var(--text2);background:var(--white);outline:none;cursor:pointer;transition:border-color .15s}
-.dump-sort-sel:focus{border-color:var(--pk)}
-.dump-arc-btn{padding:7px 12px;border-radius:var(--rs);border:1.5px solid var(--border);background:var(--white);color:var(--text2);font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;transition:all .15s}
-.dump-arc-btn:hover{border-color:var(--pk);color:var(--pk)}
-.dump-arc-btn.on{background:var(--pk-s);color:var(--pk-deep);border-color:var(--pk-s)}
-
-.dump-section-lbl{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--text3);margin:14px 0 8px;display:flex;align-items:center;justify-content:space-between}
-.dump-arc-all{font-size:11px;font-weight:700;color:var(--pk);cursor:pointer;padding:3px 9px;border-radius:20px;border:1px solid var(--pk-s);background:var(--pk-bg);transition:all .15s;text-transform:none;letter-spacing:0}
-.dump-arc-all:hover{background:var(--pk-s)}
-.dump-empty{text-align:center;color:var(--text3);font-size:13px;padding:32px 0 20px}
-.dump-empty-icon{font-size:30px;margin-bottom:8px}
-
-.dump-task{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;border-radius:var(--rs);border:1px solid var(--border);background:var(--white);margin-bottom:6px;transition:all .15s;box-shadow:0 1px 4px rgba(180,80,120,.04)}
-.dump-task:hover{border-color:var(--pk-s);box-shadow:var(--shadow)}
-.dump-task.dt-done{background:var(--bg);border-color:var(--bl)}
-.dump-task.pri-high{border-left:3px solid #D04060}
-.dump-task.pri-medium{border-left:3px solid #C9945B}
-.dump-task.pri-low{border-left:3px solid #C8D0D8}
-.dump-task.dt-done.pri-high,.dump-task.dt-done.pri-medium,.dump-task.dt-done.pri-low{border-left-color:var(--bl)}
-
-.dump-cb{width:18px;height:18px;border-radius:50%;border:2px solid var(--border);flex-shrink:0;margin-top:2px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .18s;background:var(--white)}
-.dump-cb:hover{border-color:var(--pk)}
-.dump-task.dt-done .dump-cb{background:var(--gn);border-color:var(--gn)}
-.dump-task.dt-done .dump-cb::after{content:'✓';font-size:9px;color:white;font-weight:800}
-
-.dump-task-body{flex:1;min-width:0}
-.dump-task-text{font-size:13px;color:var(--text);line-height:1.5;word-break:break-word}
-.dump-task.dt-done .dump-task-text{text-decoration:line-through;color:var(--text3)}
-.dump-task-meta{display:flex;gap:5px;align-items:center;margin-top:5px;flex-wrap:wrap}
-.dump-cat-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;white-space:nowrap}
-.dump-pri-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;white-space:nowrap}
-.dump-date-lbl{font-size:10px;color:var(--text3)}
-
-.dump-task-actions{display:flex;gap:3px;flex-shrink:0;opacity:0;transition:opacity .15s;align-items:center}
-.dump-task:hover .dump-task-actions{opacity:1}
-.dump-tbtn{width:24px;height:24px;border:none;background:none;cursor:pointer;border-radius:4px;color:var(--text3);font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .15s;line-height:1}
-.dump-tbtn:hover{background:var(--pk-s);color:var(--pk-deep)}
-.dump-tbtn.tbtn-del:hover{background:#FEE5EC;color:#C03050}
-
-/* ═══════════════════════════════════════════════════════
    CEO RECURRING TASK GRID
    ═══════════════════════════════════════════════════════ */
 .daily-habits{margin-bottom:18px}
@@ -963,7 +900,6 @@ nav, .ritual-btn, .dm-btn, .big3-card, .ceo-suggestion, .dump-task, .cb-card, .c
 .pri-tick.done{background:var(--gn);border-color:var(--gn);color:white}
 .priority-input.pri-struck{text-decoration:line-through;color:var(--text3)}
 /* A softer, touch-friendly personal workspace. */
-.dump-task-actions{opacity:1!important}
 :root{--r:22px;--rs:14px}
 main{max-width:1240px;margin:auto}
 button,input,textarea,select{-webkit-tap-highlight-color:transparent}
@@ -979,13 +915,11 @@ h1{font-size:clamp(28px,4vw,40px);letter-spacing:-1.2px;margin:5px 0 10px}h2{fon
 .ceo4-od-item{padding:14px;gap:13px;flex-wrap:wrap}.ceo4-od-label{font-size:16px}.ceo4-od-chk{width:32px;height:32px;font-size:15px;border-radius:10px}.ceo4-od-cat{font-size:10px;color:var(--text2)}
 .action-btn{border:1px solid #dfd5dc;background:white;color:#5e4351;border-radius:12px;padding:11px 15px;font:700 13px inherit;min-height:44px;cursor:pointer;white-space:normal}.action-btn:hover{background:#f9edf2}.action-btn.primary{background:#795269;color:white;border-color:#795269}.action-btn:disabled{opacity:.35;cursor:default}
 .progress-line{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin:20px 0 8px}progress{display:block;width:100%;height:9px;border:none;border-radius:20px;overflow:hidden;accent-color:#967087}progress::-webkit-progress-bar{background:#eee5eb}progress::-webkit-progress-value{background:#967087;border-radius:20px}
-.dump-capture{padding:22px;border-radius:22px;background:white;border:1px solid #eadde3;box-shadow:0 8px 26px #80536c08}.dump-main-input{font-size:18px;padding:14px;min-width:0}.dump-add-btn{min-height:48px}.dump-controls{gap:12px}.dump-search,.dump-sel,.dump-sort-sel{font-size:14px;min-height:44px}
-.dump-task{padding:23px;margin-bottom:13px;border:1px solid #eadfe5;border-left:4px solid #ddb7c8;border-radius:19px;box-shadow:0 7px 25px #50305006;gap:18px;align-items:center}.dump-task-text{font-size:19px;font-weight:650;line-height:1.5;overflow-wrap:anywhere}.dump-task-meta{margin-top:10px;gap:7px}.dump-cb{appearance:auto;accent-color:#94617c;width:30px;height:30px;flex:0 0 30px;cursor:pointer}.dump-cb:after{display:none}.dump-task-actions{display:flex;gap:8px;align-items:center}.dump-tbtn{min-width:38px;min-height:38px}.dump-task.dt-done{opacity:.6}.dump-section-lbl{font-size:14px;padding:14px 0}.dump-cat-badge,.dump-pri-badge{font-size:11px;padding:5px 9px}
 .context-panel{border:1px solid #e7dce3;border-radius:20px;padding:22px;margin-bottom:20px;background:#fffcfd}.context-panel summary{font-size:17px;font-weight:700;cursor:pointer}.context-fields{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:12px;align-items:end;margin:16px 0}.context-fields label{font-size:12px;line-height:1.8;color:var(--text2)}.context-fields input{width:100%;min-width:0}.import-label{font-size:13px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}.trip-row{display:flex;justify-content:space-between;gap:15px;padding:14px 0;border-top:1px solid #eee4e9;font-size:13px;line-height:1.8}.trip-row strong{font-size:15px}
 .cb-brief{background:#f2eff7;border:none;padding:20px}.cb-brief-inner{font-size:15px}.cb-section-title{font-size:18px;text-transform:none;letter-spacing:0}.cb-week-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.idea-card{display:flex;flex-direction:column;padding:25px;border:1px solid #e7dce3;border-radius:23px;background:#fff;box-shadow:0 7px 30px #65405905}.idea-card:nth-child(3n+2){background:#f7f8f3}.idea-card:nth-child(3n){background:#fcf4f1}.idea-card h2{font-size:24px;margin:15px 0}.idea-card p{font-size:15px;line-height:1.7;color:#655660}.idea-card details{margin-top:auto;font-size:13px;color:#7c6573}.idea-card summary{cursor:pointer}.idea-cta{font-style:italic}.idea-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.idea-complete{opacity:.6}.cb-mini-hook{font-size:17px}.cb-mini{padding:20px}
 .review-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 25px}.review-steps button{min-height:54px;padding:12px;background:#f7f1f5;border:1px solid #e5dbe1;border-radius:15px;font-size:14px;font-weight:700;color:#806575;cursor:pointer}.review-steps button.selected{background:#795269;color:white;border-color:#795269}.review-step-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}.review-step-panel[hidden]{display:none!important}.rev-section{padding:25px;border-radius:23px;margin:0;background:white;border:1px solid #e9dfe5;box-shadow:0 6px 26px #68455a05}.rev-section-hdr{font-size:18px;text-transform:none;letter-spacing:0;margin-bottom:20px}.rev-label{font-size:13px;line-height:1.5;margin:15px 0 7px}.rev-input,.rev-pri-input,.form-input{font-size:16px;line-height:1.6;border:1px solid #e3d9df;border-radius:12px;padding:12px;background:#fffcfd;width:100%;min-width:0}.rev-input{min-height:105px}.rev-stat{padding:13px 0;gap:12px}.rev-stat-lbl{font-size:14px}.rev-stat-val{font-size:20px}.rev-num-input{font-size:23px;border-radius:12px;padding:10px;min-width:0}.rev-num-grid{gap:12px}.rev-pri-input{font-size:16px}.rev-review-insight-card{margin:0;border-radius:22px;font-size:15px;line-height:1.8}.review-controls{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:24px 0}.rev-save-btn{min-height:48px;font-size:15px;border-radius:14px}.review-step-panel .context-fields{grid-template-columns:1fr 1fr}.rev-week-nav-title{font-size:18px}.rev-week-nav-btn{min-width:40px;min-height:40px}
 .suggestion-row,.focus-row{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:15px 0;border-bottom:1px solid #eee3e9}.suggestion-row p{font-size:16px;line-height:1.5;margin:5px 0}.suggestion-row .action-btn{flex-shrink:0}.suggestion-actions{display:flex;gap:8px;flex-shrink:0}.focus-row label{display:flex;align-items:center;gap:13px;font-size:17px;line-height:1.5}.focus-row input{width:27px;height:27px;accent-color:#94617c;flex-shrink:0}.finished-text{text-decoration:line-through;opacity:.6}.goal-banner{font-size:17px;padding:17px;background:#f2eff7;border-radius:14px;margin-bottom:12px}.cs-section-lbl{font-size:14px}.aff-card{margin:20px 0}
-@media(max-width:700px){.context-fields{grid-template-columns:1fr 1fr}.context-fields label:first-child{grid-column:1/-1}.context-fields .action-btn{grid-column:1/-1}.cb-week-grid,.review-step-panel{grid-template-columns:1fr}.review-steps{gap:6px}.review-steps button{font-size:12px;padding:10px 5px}.dump-task{padding:18px;gap:12px;flex-wrap:wrap}.dump-task-body{min-width:0;flex:1}.dump-task-actions{margin-left:42px;width:calc(100% - 42px);justify-content:flex-end}.dump-task-text{font-size:18px}.suggestion-row{flex-direction:column;align-items:flex-start}.suggestion-row .action-btn{align-self:flex-end}.card{padding:20px}.priority-input{font-size:16px}.review-controls .muted{font-size:11px;text-align:center}.rev-num-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rev-social-grid{grid-template-columns:1fr}.ceo4-grid{grid-template-columns:1fr}.idea-card{padding:21px}}
+@media(max-width:700px){.context-fields{grid-template-columns:1fr 1fr}.context-fields label:first-child{grid-column:1/-1}.context-fields .action-btn{grid-column:1/-1}.cb-week-grid,.review-step-panel{grid-template-columns:1fr}.review-steps{gap:6px}.review-steps button{font-size:12px;padding:10px 5px}.suggestion-row{flex-direction:column;align-items:flex-start}.suggestion-row .action-btn{align-self:flex-end}.card{padding:20px}.priority-input{font-size:16px}.review-controls .muted{font-size:11px;text-align:center}.rev-num-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.rev-social-grid{grid-template-columns:1fr}.ceo4-grid{grid-template-columns:1fr}.idea-card{padding:21px}}
 
 
 .task-parts{display:grid;gap:4px;margin:12px 0}
@@ -996,6 +930,13 @@ h1{font-size:clamp(28px,4vw,40px);letter-spacing:-1.2px;margin:5px 0 10px}h2{fon
 .pulse-check{max-width:760px;margin-bottom:20px}
 .pulse-check .rev-label:first-child{margin-top:0}
 .context-panel[hidden]{display:none}
+.content-idea-form{display:flex;align-items:stretch;gap:8px;margin:12px 0 18px}
+.content-idea-form .form-input{flex:1;min-width:0;font-size:16px}
+.content-idea-form .action-btn{flex-shrink:0}
+.content-idea-card h3{font-size:16px;line-height:1.45;overflow-wrap:anywhere;margin:0 0 12px}
+.content-idea-card .action-btn{align-self:flex-start}
+.content-idea-history .cb-week-grid{margin:14px 0 0}
+.content-idea-status{margin:0 0 8px}
 .context-panel dt{font-weight:700;margin-top:14px;text-transform:capitalize}
 .context-panel dd{margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 
@@ -1074,10 +1015,6 @@ h1{font-size:clamp(28px,4vw,40px);letter-spacing:-1.2px;margin:5px 0 10px}h2{fon
     <span class="app-tab-icon">📱</span>
     <span class="app-tab-label">Content</span>
   </button>
-  <button class="app-tab" data-view="dump" onclick="switchView('dump')">
-    <span class="app-tab-icon">🧠</span>
-    <span class="app-tab-label">Brain Dump</span>
-  </button>
   <button class="app-tab" data-view="weekly" onclick="switchView('weekly')">
     <span class="app-tab-icon">📋</span>
     <span class="app-tab-label">Weekly</span>
@@ -1123,8 +1060,18 @@ h1{font-size:clamp(28px,4vw,40px);letter-spacing:-1.2px;margin:5px 0 10px}h2{fon
 
 
 
-  <div class="cb-section-title">Ideas for your week</div>
-  <div class="cb-week-grid" id="cb-week-grid" style="margin-top:18px"></div>
+  <section aria-labelledby="content-ideas-title">
+    <h2 class="cb-section-title" id="content-ideas-title">My content ideas</h2>
+    <form class="content-idea-form" onsubmit="event.preventDefault();addOwnContentIdea(this)">
+      <input class="form-input" name="idea" aria-label="Content idea" placeholder="Type a content idea…" required autocomplete="off">
+      <button class="action-btn primary" type="submit">Add</button>
+    </form>
+    <div class="cb-week-grid" id="cb-week-grid"></div>
+    <details class="context-panel content-idea-history" id="content-idea-history" hidden>
+      <summary>Past ideas</summary>
+      <div class="cb-week-grid" id="content-idea-history-list"></div>
+    </details>
+  </section>
   <div class="cb-section-title">Your selected content · ready to create</div>
   <div id="cp-studio-selected" class="cp"></div><div id="cp-weekly-tasks" hidden></div>
 
@@ -1183,53 +1130,6 @@ h1{font-size:clamp(28px,4vw,40px);letter-spacing:-1.2px;margin:5px 0 10px}h2{fon
   <div class="cs-section-lbl">This Month <span class="cs-month-reset" onclick="resetMonthStrip()">↺ Reset</span></div>
   <div class="month-strip" id="cs-month-strip"></div>
 
-
-</div>
-
-<!-- ══════════════════════════════════════ BRAIN DUMP & TO-DO ══════════════════════════════════════ -->
-<div class="view" id="view-dump"><div class="workspace-intro"><div class="eyebrow">A little less in your head</div><h1>Your task space</h1><p>Capture it. Pick one. Tick it off.</p><div id="dump-progress"></div></div>
-
-  <!-- Quick capture -->
-  <div class="dump-capture">
-    <div class="dump-input-row">
-      <input class="dump-main-input" id="dump-input" placeholder="Quick capture anything… press Enter to add" autocomplete="off" onkeydown="if(event.key==='Enter')dumpAdd()">
-      <button class="dump-add-btn" onclick="dumpAdd()">+ Add</button>
-    </div>
-    <div class="dump-meta-row">
-      <select class="dump-sel" id="dump-cat-sel">
-        <option value="admin">📋 Admin</option>
-        <option value="business">💼 Business</option>
-        <option value="travel">✈️ Travel Clients</option>
-        <option value="team">👥 Team</option>
-        <option value="content">✏️ Content</option>
-        <option value="personal">🌸 Personal</option>
-        <option value="events">🗓️ Events</option>
-      </select>
-      <select class="dump-sel" id="dump-pri-sel">
-        <option value="medium">🟡 Medium priority</option>
-        <option value="high">🔴 High priority</option>
-        <option value="low">⚪ Low priority</option>
-      </select>
-    </div>
-  </div>
-
-  <!-- Controls -->
-  <div class="dump-controls">
-    <div class="dump-search-wrap">
-      <span class="dump-search-icon">🔍</span>
-      <input class="dump-search" id="dump-search" placeholder="Search tasks…" oninput="renderDump()">
-    </div>
-    <div class="dump-filter-chips" id="dump-filter-chips"></div>
-    <select class="dump-sort-sel" id="dump-sort-sel" onchange="renderDump()">
-      <option value="priority">Sort: Priority</option>
-      <option value="category">Sort: Category</option>
-      <option value="newest">Sort: Newest</option>
-      <option value="oldest">Sort: Oldest</option>
-    </select>
-    <button class="dump-arc-btn" id="dump-archive-toggle" onclick="toggleDumpArchive()">📦 Archived</button>
-  </div>
-
-  <div id="dump-list-container"></div>
 
 </div>
 
@@ -1833,9 +1733,9 @@ function save() {
 }
 
 function load() {
-  const raw = localStorage.getItem('myceodash_v3') || localStorage.getItem('myceodash_v2') || localStorage.getItem('myceodash_v1');
-  if (raw) {
-    const p = JSON.parse(raw);
+  const savedKey = ['myceodash_v3', 'myceodash_v2', 'myceodash_v1'].find(key => localStorage.getItem(key));
+  if (savedKey) {
+    const p = JSON.parse(localStorage.getItem(savedKey));
     Object.assign(S.settings, p.settings||{});
     Object.assign(S.tasks, p.tasks||{});
     S.projects = p.projects||[];
@@ -1848,7 +1748,12 @@ function load() {
     Object.assign(S.slowChecks, p.slowChecks||{});
     Object.assign(S.gratitude, p.gratitude||{});
     if(p.habits) S.habits=p.habits;
-    if(p.dump) S.dump=p.dump;
+    // Keep legacy idea IDs and the storage field so sync can merge them across devices.
+    const legacyEntries = Array.isArray(p.dump) ? p.dump : [];
+    S.dump = legacyEntries.filter(entry => entry?.cat === 'content');
+    if (S.dump.length !== legacyEntries.length) {
+      localStorage.setItem(savedKey, JSON.stringify({...p, dump:S.dump}));
+    }
     if (p.affIdx != null) S.affIdx = p.affIdx;
   }
   seedProjects();
@@ -1887,7 +1792,6 @@ function switchView(v) {
   document.querySelector(`.app-tab-bar .app-tab[data-view="${v}"]`)?.classList.add('active');
   if(v==='ceo') renderCEO();
   if(v==='cb') renderContentBank();
-  if(v==='dump') renderDump();
   if(v==='settings') renderSettings();
   if(v==='weekly') renderWeekly();
   if(v==='monthly') renderMonthly();
@@ -2790,215 +2694,6 @@ function renderCBContentFocus() {
   link.textContent='→ Open Content Bank for full ideas';
   link.onclick=()=>switchView('cb');
   el.appendChild(link);
-}
-
-// ─────────────────────────────────────────────────────────────
-// BRAIN DUMP & TO-DO
-// ─────────────────────────────────────────────────────────────
-const DUMP_CATS = {
-  business: { label:'Business',       color:'#5B9EC9', soft:'#D8EDF8', icon:'💼' },
-  travel:   { label:'Travel Clients', color:'#C9945B', soft:'#F5E4CA', icon:'✈️' },
-  team:     { label:'Team',           color:'#5BA47A', soft:'#C4E8D4', icon:'👥' },
-  content:  { label:'Content',        color:'#C86484', soft:'#F5D0DF', icon:'✏️' },
-  admin:    { label:'Admin',          color:'#9B7CC9', soft:'#E4D8F8', icon:'📋' },
-  personal: { label:'Personal',       color:'#E88A5B', soft:'#F8DCC8', icon:'🌸' },
-  events:   { label:'Events',         color:'#5BA4A4', soft:'#C4E4E4', icon:'🗓️' },
-};
-const DUMP_PRIS = {
-  high:   { label:'High',   color:'#D04060', soft:'#FAD4DC' },
-  medium: { label:'Medium', color:'#B07030', soft:'#F8E8C4' },
-  low:    { label:'Low',    color:'#8090A0', soft:'#DDE4EA' },
-};
-let dumpFilter = 'all';
-let dumpShowArchived = false;
-
-function dumpAdd() {
-  const input = document.getElementById('dump-input');
-  const text = (input?.value || '').trim();
-  if (!text) return;
-  const cat = document.getElementById('dump-cat-sel')?.value || 'admin';
-  const pri = document.getElementById('dump-pri-sel')?.value || 'medium';
-  if (!S.dump) S.dump = [];
-  S.dump.unshift({ id:uid(), text, cat, pri, done:false, archived:false, created:new Date().toISOString() });
-  input.value = '';
-  input.focus();
-  save();
-  renderDump();
-}
-
-function dumpToggle(id) {
-  const t = (S.dump||[]).find(x=>x.id===id);
-  if (!t) return;
-  t.done = !t.done;
-  save(); renderDump();
-}
-
-function dumpArchive(id) {
-  const t = (S.dump||[]).find(x=>x.id===id);
-  if (!t) return;
-  t.archived = true;
-  save(); renderDump();
-}
-
-function dumpArchiveAllDone() {
-  (S.dump||[]).forEach(t => { if (t.done && !t.archived) t.archived = true; });
-  save(); renderDump();
-}
-
-function dumpUnarchive(id) {
-  const t = (S.dump||[]).find(x=>x.id===id);
-  if (!t) return;
-  t.archived = false; t.done = false;
-  save(); renderDump();
-}
-
-function dumpDelete(id) {
-  S.dump = (S.dump||[]).filter(x=>x.id!==id);
-  save(); renderDump();
-}
-
-function toggleDumpArchive() {
-  dumpShowArchived = !dumpShowArchived;
-  const btn = document.getElementById('dump-archive-toggle');
-  if (btn) btn.classList.toggle('on', dumpShowArchived);
-  renderDump();
-}
-
-function buildDumpTask(task, isArchived) {
-  const cat = DUMP_CATS[task.cat] || DUMP_CATS.admin;
-  const pri = DUMP_PRIS[task.pri] || DUMP_PRIS.medium;
-  const priClass = 'pri-' + (task.pri || 'medium');
-  const isDone = task.done || isArchived;
-  const date = new Date(task.created);
-  const dateStr = date.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
-
-  const div = document.createElement('div');
-  div.className = `dump-task ${priClass}${isDone ? ' dt-done' : ''}`;
-
-  let actions = '';
-  if (isArchived) {
-    actions = `<button class="dump-tbtn" onclick="dumpUnarchive('${task.id}')" title="Restore">↩</button><button class="dump-tbtn tbtn-del" onclick="dumpDelete('${task.id}')" title="Delete permanently">×</button>`;
-  } else if (task.done) {
-    actions = `<button class="dump-tbtn" onclick="dumpArchive('${task.id}')" title="Archive">📦</button><button class="dump-tbtn tbtn-del" onclick="dumpDelete('${task.id}')" title="Delete">×</button>`;
-  } else {
-    actions = `<button class="dump-tbtn tbtn-del" onclick="dumpDelete('${task.id}')" title="Delete">×</button>`;
-  }
-
-  const vaHint = (task.cat === 'admin' && !isDone)
-    ? `<span class="dump-cat-badge" style="background:#FDE4EF;color:#C2185B">🩷 Consider delegating to VA</span>` : '';
-
-  div.innerHTML = `
-    <input type="checkbox" class="dump-cb" aria-label="Complete ${esc(task.text)}" ${isDone?'checked':''} ${isArchived?'disabled':''}>
-    <div class="dump-task-body">
-      <div class="dump-task-text">${esc(task.text)}</div>
-      <div class="dump-task-meta">
-        <span class="dump-cat-badge" style="background:${cat.soft};color:${cat.color}">${cat.icon} ${cat.label}</span>
-        <span class="dump-pri-badge" style="background:${pri.soft};color:${pri.color}">${pri.label}</span>
-        <span class="dump-date-lbl">${dateStr}</span>
-        ${vaHint}
-      </div>
-    </div>
-    <div class="dump-task-actions">${actions}</div>`;
-  div.querySelector('.dump-cb').onchange=()=>dumpToggle(task.id);
-  if(!isArchived&&!task.done) {
-    const button=document.createElement('button');button.className='action-btn';button.textContent='Focus today';
-    button.onclick=()=>{addFocusTask(task.text,task.id);renderDump();};
-    div.querySelector('.dump-task-actions').prepend(button);
-    div.querySelector('.dump-task-text').ondblclick=()=>{const value=prompt('Edit task',task.text);if(value?.trim()){task.text=value.trim();save();renderDump();}};
-  }
-  return div;
-}
-
-function renderDump() {
-  if (!S.dump) S.dump = [];
-  renderDumpProgress();
-  const q = (document.getElementById('dump-search')?.value || '').toLowerCase().trim();
-  const sortVal = document.getElementById('dump-sort-sel')?.value || 'priority';
-
-  // Category filter chips
-  const chipsEl = document.getElementById('dump-filter-chips');
-  if (chipsEl) {
-    const activeTasks = S.dump.filter(t => !t.archived);
-    const usedCats = new Set(activeTasks.map(t => t.cat));
-    const totalActive = activeTasks.filter(t => !t.done).length;
-    chipsEl.innerHTML = '';
-    const allChip = document.createElement('button');
-    allChip.className = `dump-fchip${dumpFilter==='all'?' active':''}`;
-    if (dumpFilter==='all') allChip.style.cssText='background:var(--pk);border-color:var(--pk)';
-    allChip.innerHTML = `All ${totalActive>0?`<span style="opacity:.7">${totalActive}</span>`:''}`;
-    allChip.onclick = () => { dumpFilter='all'; renderDump(); };
-    chipsEl.appendChild(allChip);
-    Object.entries(DUMP_CATS).forEach(([key,cat]) => {
-      if (!usedCats.has(key)) return;
-      const cnt = activeTasks.filter(t=>t.cat===key&&!t.done).length;
-      const chip = document.createElement('button');
-      chip.className = `dump-fchip${dumpFilter===key?' active':''}`;
-      if (dumpFilter===key) chip.style.cssText=`background:${cat.color};border-color:${cat.color}`;
-      chip.innerHTML = `${cat.icon} ${cat.label}${cnt>0?` <span style="opacity:.7">${cnt}</span>`:''}`;
-      chip.onclick = () => { dumpFilter=key; renderDump(); };
-      chipsEl.appendChild(chip);
-    });
-  }
-
-  const container = document.getElementById('dump-list-container');
-  if (!container) return;
-  container.innerHTML = '';
-
-  const priOrder = {high:0,medium:1,low:2};
-  const sortFn = (a,b) => {
-    if (sortVal==='priority') return (priOrder[a.pri]??1)-(priOrder[b.pri]??1);
-    if (sortVal==='category') return (a.cat||'').localeCompare(b.cat||'');
-    if (sortVal==='newest') return new Date(b.created)-new Date(a.created);
-    if (sortVal==='oldest') return new Date(a.created)-new Date(b.created);
-    return 0;
-  };
-
-  if (dumpShowArchived) {
-    let arc = S.dump.filter(t=>t.archived);
-    if (q) arc = arc.filter(t=>t.text.toLowerCase().includes(q));
-    arc.sort(sortFn);
-    if (!arc.length) {
-      container.innerHTML = '<div class="dump-empty"><div class="dump-empty-icon">📦</div>No archived tasks</div>';
-      return;
-    }
-    const lbl = document.createElement('div');
-    lbl.className='dump-section-lbl';
-    lbl.textContent = `Archived (${arc.length})`;
-    container.appendChild(lbl);
-    arc.forEach(t=>container.appendChild(buildDumpTask(t,true)));
-    return;
-  }
-
-  let tasks = S.dump.filter(t=>!t.archived);
-  if (q) tasks = tasks.filter(t=>t.text.toLowerCase().includes(q));
-  if (dumpFilter!=='all') tasks = tasks.filter(t=>t.cat===dumpFilter);
-
-  let active = tasks.filter(t=>!t.done).sort(sortFn);
-  let done   = tasks.filter(t=>t.done).sort(sortFn);
-
-  if (!active.length && !done.length) {
-    const isEmpty = !S.dump.filter(t=>!t.archived).length;
-    container.innerHTML = isEmpty
-      ? `<div class="dump-empty"><div class="dump-empty-icon">🧠</div>Your brain dump is empty — capture your first task above</div>`
-      : `<div class="dump-empty">No tasks match your search or filter</div>`;
-    return;
-  }
-
-  if (active.length) {
-    const lbl = document.createElement('div');
-    lbl.className='dump-section-lbl';
-    lbl.textContent = `Active (${active.length})`;
-    container.appendChild(lbl);
-    active.forEach(t=>container.appendChild(buildDumpTask(t,false)));
-  }
-
-  if (done.length) {
-    const lbl = document.createElement('div');
-    lbl.className='dump-section-lbl';
-    lbl.innerHTML = `<span>Completed (${done.length})</span><button class="dump-arc-all" onclick="dumpArchiveAllDone()">Archive all completed</button>`;
-    container.appendChild(lbl);
-    done.forEach(t=>container.appendChild(buildDumpTask(t,false)));
-  }
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -4486,15 +4181,6 @@ const FRESH_IDEAS = [
 FRESH_IDEAS.forEach(([format,pillar,hook,concept,cta],i)=>CONTENT_IDEAS.push({id:'fresh_'+i,format,pillar,hook,concept,cta,priority:'test',why:'A creative experiment to compare with your own saved results.'}));
 function studioRead(key,fallback) { try { return JSON.parse(localStorage.getItem('studio_'+key)) ?? fallback; } catch { return fallback; } }
 function studioWrite(key,value) { localStorage.setItem('studio_'+key,JSON.stringify(value)); }
-function renderDumpProgress() {
- const all=(S.dump||[]).filter(t=>!t.archived),done=all.filter(t=>t.done).length;
- const el=document.getElementById('dump-progress');if(el) el.innerHTML=`<div class="progress-line"><strong>${all.length-done} to do</strong><span>${done} finished</span></div><progress max="${all.length||1}" value="${done}"></progress>`;
-}
-function addFocusTask(text, existingId) {
- let task=(S.dump||[]).find(t=>t.id===existingId || (!t.archived && t.text===text));
- if(!task) {task={id:uid(),text,cat:'personal',pri:'medium',done:false,archived:false,created:new Date().toISOString()};S.dump.unshift(task);}
- task.focusWeek=dk(weekStart());save();
-}
 function getReviewSources() {
  const w=[];for(let i=0;i>=-8;i--) {const date=addDays(TODAY,i*7),data=getWkRev(date);if(data.savedAt)w.push({data,date:dk(weekStart(date))});}
  const m=[];for(let i=0;i>=-5;i--) {const date=new Date(TODAY.getFullYear(),TODAY.getMonth()+i,1),data=getMoRev(date);if(data.savedAt)m.push({data,date:dk(date)});}
@@ -4526,15 +4212,56 @@ function personalIdeas() {
  return ideas.slice(0,6).map(x=>({...x,id:hashText(x.hook+'|'+x.concept)}));
 }
 function hashText(text){let h=2166136261;for(const c of text)h=Math.imul(h^c.charCodeAt(0),16777619);return (h>>>0).toString(36);}
-function renderPersonalIdeas() {
- const el=document.getElementById('cb-week-grid');el.innerHTML='';
- const ideas=(S.dump||[]).filter(t=>t.cat==='content'&&!t.archived&&!t.done);
- if(!ideas.length)el.innerHTML='<p class="muted">Ideas categorised as Content in Brain Dump will appear here.</p>';
- ideas.forEach(t=>{const card=document.createElement('article');card.className='idea-card'+(t.done?' idea-complete':'');card.innerHTML=`<div class="eyebrow">Added by you</div><h2>${esc(t.text)}</h2><button class="action-btn" aria-pressed="${!!t.done}">${t.done?'✓ Created':'Mark created'}</button>`;card.querySelector('button').onclick=()=>{t.done=!t.done;save();renderPersonalIdeas();};el.appendChild(card);});
+function activeContentIdeas() {
+  return S.dump.filter(idea => !idea.done && !idea.archived);
 }
-function addOwnContentIdea(form){const text=form.elements.idea.value.trim();if(!text)return;addTaskFromIdea(text);form.reset();renderPersonalIdeas();}
 
-function addTaskFromIdea(text) {if(!S.dump.some(t=>!t.archived&&t.text===text)) {S.dump.unshift({id:uid(),text,cat:'content',pri:'medium',done:false,archived:false,created:new Date().toISOString()});save();}}
+function renderPersonalIdeas() {
+  const active = activeContentIdeas();
+  const past = S.dump.filter(idea => idea.done || idea.archived);
+  const history = document.getElementById('content-idea-history');
+  const grid = document.getElementById('cb-week-grid');
+  const historyList = document.getElementById('content-idea-history-list');
+
+  function ideaCard(idea, isPast) {
+    const card = document.createElement('article');
+    card.className = 'idea-card content-idea-card';
+    card.innerHTML = `<h3>${esc(idea.text)}</h3><button class="action-btn" type="button">${isPast ? 'Restore' : 'Mark created'}</button>`;
+    const button = card.querySelector('button');
+    if (isPast) {
+      const status = document.createElement('p');
+      status.className = 'muted content-idea-status';
+      status.textContent = idea.archived ? 'Archived' : 'Created';
+      card.insertBefore(status, button);
+    }
+    button.onclick = () => {
+      idea.done = !isPast;
+      if (isPast) idea.archived = false;
+      save();
+      renderPersonalIdeas();
+    };
+    return card;
+  }
+
+  grid.replaceChildren(...active.map(idea => ideaCard(idea, false)));
+  if (!active.length) grid.innerHTML = '<p class="muted">Your saved ideas will appear here.</p>';
+  history.hidden = !past.length;
+  historyList.replaceChildren(...past.map(idea => ideaCard(idea, true)));
+}
+
+function addOwnContentIdea(form) {
+  const input = form.elements.idea;
+  const text = input.value.trim();
+  if (!text) return;
+  if (!activeContentIdeas().some(idea => idea.text === text)) {
+    S.dump.unshift({id:uid(), text, cat:'content', done:false, archived:false, created:new Date().toISOString()});
+    save();
+    renderPersonalIdeas();
+  }
+  form.reset();
+  input.focus();
+}
+
 function addTrip() {
  const place=document.getElementById('trip-place').value.trim(),start=document.getElementById('trip-start').value,end=document.getElementById('trip-end').value;
  const message=document.getElementById('trip-message');
