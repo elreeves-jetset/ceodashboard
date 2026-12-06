@@ -849,7 +849,7 @@ nav, .ritual-btn, .dm-btn, .big3-card, .ceo-suggestion, .cb-card, .cb-mini,
 .month-strip{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:20px}
 .month-dot{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;border:1.5px solid;transition:all .15s;cursor:default}
 .month-dot.md-all{background:var(--gn);border-color:var(--gn-deep);color:white}
-.month-dot.md-some{background:var(--pk-s);border-color:var(--pk);color:var(--pk-deep)}
+.month-dot.md-some{background:#FCE3E5;border-color:#CC6270;color:#8B2737}
 .month-dot.md-none{background:var(--bg);border-color:var(--bl);color:var(--text3)}
 .month-dot.md-today{box-shadow:0 0 0 2.5px var(--pk-deep)}
 .month-dot.md-future{background:transparent;border-color:var(--bl);color:var(--bl)}
@@ -2209,6 +2209,7 @@ dailyHabitButtons.forEach(button => button.addEventListener('click', () => {
   completed[habit] = !completed[habit];
   save();
   renderDailyHabits();
+  renderMonthStrip();
 }));
 
 // Per-habit monthly % bars — used in Monthly Review ("percentage trackers")
@@ -3004,28 +3005,51 @@ function getTaskDone(date = TODAY) {
   return done;
 }
 function taskPartKey(id, part) { return id + ':' + part; }
-// Credit overdue work to the day it is completed, never its original missed day.
+// Capture the scheduled checklist on the day it was due.
 const CALENDAR_DEADLINE_START='2026-11-07';
 const CALENDAR_RED_CORRECTIONS=new Set(['2026-11-04','2026-11-05','2026-11-06']);
+const DAILY_HABITS_START='2026-11-30';
+const DAILY_ACTION_TARGET=0.8;
 function onTimeKey(date){return 'ceotasks_ontime_v1_'+dk(date);}
 function initialiseTodayResult(date){
   if(dk(date)!==dk(new Date())||dk(date)<CALENDAR_DEADLINE_START)return;
   if(localStorage.getItem(onTimeKey(date))===null)localStorage.setItem(onTimeKey(date),JSON.stringify(getTaskDone(date)));
 }
-function getCalendarProgress(date){
+function getScheduledTaskProgress(date){
   const day=dk(date);
   if(CALENDAR_RED_CORRECTIONS.has(day))return {done:0,total:getTasksForDate(date).length,corrected:true};
   if(day==='2026-11-07')return {done:getTasksForDate(date).length,total:getTasksForDate(date).length,greenCorrection:true};
   if(day<CALENDAR_DEADLINE_START)return getTaskProgress(date);
   initialiseTodayResult(date);
   const done=JSON.parse(localStorage.getItem(onTimeKey(date))||'{}'),tasks=getTasksForDate(date);
-  const late=JSON.parse(localStorage.getItem('ceotasks_activity_v1_'+day)||'{}');
   return {done:tasks.filter(t=>{
     if(!t.parts?.length)return !!done[t.id];
     // A renamed checklist must not erase credit already earned on this day.
     const hasCurrentParts=t.parts.some(p=>Object.prototype.hasOwnProperty.call(done,taskPartKey(t.id,p)));
     return hasCurrentParts?t.parts.every(p=>done[taskPartKey(t.id,p)]):!!done[t.id];
-  }).length+Object.values(late).filter(Boolean).length,total:tasks.length};
+  }).length,total:tasks.length};
+}
+function getDailyActionProgress(date){
+  const progress=getScheduledTaskProgress(date);
+  const day=dk(date);
+  if(day>=DAILY_HABITS_START){
+    const habits=hDay(day);
+    for(const button of dailyHabitButtons){
+      progress.total++;
+      if(habits[button.dataset.habit]===true)progress.done++;
+    }
+  }
+  return progress;
+}
+function metDailyActionTarget({done,total}){
+  return total>0 && done>=Math.ceil(total*DAILY_ACTION_TARGET);
+}
+function getCalendarProgress(date){
+  const progress=getScheduledTaskProgress(date);
+  const day=dk(date);
+  if(day<CALENDAR_DEADLINE_START || progress.greenCorrection)return progress;
+  const overdue=JSON.parse(localStorage.getItem('ceotasks_activity_v1_'+day)||'{}');
+  return {...progress,done:progress.done+Object.values(overdue).filter(Boolean).length};
 }
 function writeTaskDone(date, done) {
   const previous=getTaskDone(date);
@@ -3491,20 +3515,21 @@ function renderMonthStrip() {
   el.innerHTML = '';
   for (let d=1; d<=days; d++) {
     const dateStr = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-    const progress = getCalendarProgress(_dateFromKey(dateStr));
-    const count = progress.done;
     const isFuture = d > todayDom;
     const isToday  = d === todayDom;
+    const progress = isFuture ? {done:0,total:0} : getDailyActionProgress(_dateFromKey(dateStr));
+    const count = progress.done;
+    const targetMet = metDailyActionTarget(progress);
     let cls = 'month-dot ';
     if (isFuture) cls += 'md-future';
-    else if (progress.total > 0 && count / progress.total >= 0.5) cls += 'md-all';
+    else if (targetMet) cls += 'md-all';
     else if (!isToday || count > 0) cls += 'md-some';
     else cls += 'md-none';
     if (isToday) cls += ' md-today';
     const dot = document.createElement('div');
     dot.className = cls;
     dot.textContent = d;
-    dot.title = isFuture ? `${dateStr}: upcoming` : progress.corrected ? `${dateStr}: missed day · marked red as requested` : progress.greenCorrection ? `${dateStr}: productive day · marked green as requested` : `${dateStr}: ${count} tasks completed today, including overdue · target ${Math.ceil(progress.total/2)}; missed days stay unchanged`;
+    dot.title = isFuture ? `${dateStr}: upcoming` : progress.corrected ? `${dateStr}: missed day` : progress.greenCorrection ? `${dateStr}: productive day · marked green as requested` : `${dateStr}: ${count} of ${progress.total} daily actions complete · ${targetMet ? '80% target met' : 'below 80% target'}`;
     dot.setAttribute('aria-label', dot.title);
     el.appendChild(dot);
   }
@@ -3981,7 +4006,12 @@ function renderWeekly(){
   renderWeeklyProjects();
   for(let i=0;i<3;i++)document.getElementById('wr-win-'+i).value=plan.wins?.[i] || '';
   const start=weekStart(_revWkDate(reviewOff));let tasks=0,days=0;
-  for(let i=0;i<7;i++){const day=new Date(start);day.setDate(day.getDate()+i);if(dk(day)>dk(new Date()))continue;const progress=getCalendarProgress(day);tasks+=progress.done;if(progress.total&&progress.done>=Math.ceil(progress.total/2))days++;}
+  for(let i=0;i<7;i++){
+    const day=addDays(start,i);
+    if(dk(day)>dk(new Date()))continue;
+    tasks+=getCalendarProgress(day).done;
+    if(metDailyActionTarget(getDailyActionProgress(day)))days++;
+  }
   const review=getWkRev(_revWkDate(reviewOff)).plan || {},month=review.projectMonth || mk(_revWkDate(reviewOff));
   for(const key of ['enquiries','quotes','bookings','bookingValue','invites','viewed','signups','teamNet'])document.getElementById('reset-result-'+key).value=review.results?.[key] ?? '';
   document.getElementById('reset-followthrough').value=review.followThrough || '';
