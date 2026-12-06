@@ -14,71 +14,48 @@ let selected=today(), starts=[SEED];
 try{const saved=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(saved)) starts=[...new Set([SEED,...saved.filter(s=>valid(s)&&s>=SEED&&s<=today())])].sort();}catch{}
 const tags=items=>items.map(x=>`<span class="energy-tag">${x}</span>`).join('');
 root.innerHTML=`<div class="energy-wrap">
-<div class="hero"><div><div class="eyebrow">A little direction for your day</div><h1>Energy &amp; Cycle Sync</h1><p>Your cycle context, your personal patterns and an optional biorhythm planning prompt. How you actually feel always comes first.</p></div></div>
+<div class="hero"><div><div class="eyebrow">Your rhythm, at a glance</div><h1>Energy &amp; Cycle Sync</h1><p>A softer plan for your week. Take what fits, leave what doesn’t.</p></div></div>
 <section class="card"><div class="energy-controls"><button class="action-btn" id="energy-prev" aria-label="Previous day">←</button><label for="energy-date">Date</label><input id="energy-date" type="date" min="1999-11-04" max="2100-12-31"><button class="action-btn" id="energy-next" aria-label="Next day">→</button><button class="action-btn" id="energy-today">Return to today</button></div><p id="energy-date-heading"></p><h2>Your biorhythm graph</h2><svg id="energy-chart" class="energy-chart" viewBox="0 0 760 260" role="img" aria-labelledby="energy-chart-title energy-chart-desc"></svg><div id="energy-values" class="energy-readout" aria-live="polite"></div><p>0 = bottom of the curve · 5 = middle · 10 = top. Theoretical curve levels, not measured energy, mood or ability.</p><p>Tap the graph or change the date to explore.</p><details><summary>How the graph works</summary><p>Three theoretical curves repeat every 23 days (physical), 28 days (emotional) and 33 days (intellectual), calculated from 4 November 1999. The graph shows 15 days either side of the selected date. The original −1 to +1 values are displayed on a 0–10 scale.</p><p>This model is not scientifically validated to predict wellbeing, performance, hormones or health. A low curve does not mean you will feel low or perform poorly. It is only an optional planning prompt; symptoms and real-life commitments take priority.</p></details></section>
-<section class="card energy-day"><div class="eyebrow" id="energy-plan-date"></div><h2>Your suggested day</h2><div id="energy-day-plan" aria-live="polite"></div></section>
-<section class="card"><h2>Your week at a glance</h2><p id="energy-week-intro"></p><div id="energy-week-plan"></div><p>Tap a day to see its full plan and graph. Future cycle context is unknown; no next-period or ovulation dates are predicted.</p></section>
-<section class="card"><h2>Your cycle context</h2><div id="energy-cycle" aria-live="polite"></div><p>Irregular cycle · A start date does not confirm how long bleeding lasts or which hormonal phase you are in.</p><details><summary>Log a period start</summary><div class="energy-controls" style="margin-top:12px"><label for="energy-start">Period start</label><input id="energy-start" type="date" min="2026-12-06"><button class="action-btn" id="energy-log">Log period start</button></div><p id="energy-log-status" role="status"></p><p>Starts are saved only in this browser, separate from dashboard sync. No daily check-ins or gadgets. Select an existing new entry and use the same button to remove it; the initial 6 December record is retained.</p><p id="energy-history"></p></details></section>
+<section class="energy-week-overview" aria-labelledby="energy-week-title"><div class="energy-week-heading"><div class="eyebrow">Your week, in five little nudges</div><h2 id="energy-week-title">This week’s rhythm</h2><div class="energy-week-nav"><button type="button" class="action-btn" id="energy-week-prev" aria-label="Previous week">←</button><span id="energy-plan-date"></span><button type="button" class="action-btn" id="energy-week-next" aria-label="Next week">→</button></div><div id="energy-cycle-pills" class="energy-cycle-pills" aria-live="polite"></div><p id="energy-week-mood"></p></div><div id="energy-tiles" class="energy-tiles" aria-live="polite"></div><p class="energy-week-footnote">Weekly ideas blend recorded cycle context, your personal patterns and optional theoretical curve prompts. Your actual symptoms and energy always lead.</p></section>
+<section class="card"><h2>Your cycle context</h2><div id="energy-cycle" aria-live="polite"></div><p>Your cycle is irregular, so next-period timing and luteal / ovulatory phase are not estimated. “Period Day 1” marks a recorded start; later cycle days do not confirm ongoing bleeding.</p><details><summary>Log a period start</summary><div class="energy-controls" style="margin-top:12px"><label for="energy-start">Period start</label><input id="energy-start" type="date" min="2026-12-06"><button class="action-btn" id="energy-log">Log period start</button></div><p id="energy-log-status" role="status"></p><p>Starts are saved only in this browser, separate from dashboard sync. No daily check-ins or gadgets. Select an existing new entry and use the same button to remove it; the initial 6 December record is retained.</p><p id="energy-history"></p></details></section>
 <details class="card"><summary>Food, gut comfort &amp; wellbeing notes</summary><p>Food and tea suggestions are everyday options, not treatments or a required phase diet. They vary for variety and your reported comfort needs; they are not calculated from biorhythm scores.</p><p>For gut comfort: regular food and fluids, fibre increased gradually, and gentle post-meal walks. Try oats, fruit, kiwi, cooked vegetables, yoghurt or kefir if tolerated. Smaller portions may feel easier with bloating or nausea.</p><p>Teas are optional drinks, not promised remedies. Skip peppermint if it worsens reflux; check herbal products with a pharmacist if you take medicines or could be pregnant.</p><p>If symptoms regularly disrupt daily life or periods change or remain irregular, speak with your GP. Severe or worse-than-usual period pain not helped by painkillers needs urgent advice.</p><p>Further reading: <a href="https://www.nhs.uk/symptoms/period-pain/" target="_blank" rel="noopener">Period pain</a> · <a href="https://www.nhs.uk/conditions/pre-menstrual-syndrome/" target="_blank" rel="noopener">PMS</a> · <a href="https://www.nhs.uk/symptoms/bloating/" target="_blank" rel="noopener">Bloating</a> · <a href="https://www.nhs.uk/symptoms/irregular-periods/" target="_blank" rel="noopener">Irregular periods</a></p></details></div>`;
 const input=root.querySelector('#energy-date'), startInput=root.querySelector('#energy-start'), status=root.querySelector('#energy-log-status');
 startInput.value=today();startInput.max=today();
 // Curve levels only; never use them to infer symptoms, cycle phases or food needs.
 const score=(n,period)=>Math.round((value(n,period)+1)*5);
-const foodRotation=[['Protein','Eggs','Citrus fruit','Leafy greens','Dark chocolate'],['Fish or beans','Oats','Berries','Nuts & seeds'],['Chicken or lentils','Cooked vegetables','Kiwi','Whole grains'],['Eggs or tofu','Fruit','Avocado','Yoghurt if tolerated'],['Meat or beans','Leafy greens','Citrus fruit','Pumpkin seeds'],['Protein','Whole grains','Fruit','Nuts & seeds'],['Fish or lentils','Vegetables','Kiwi','Dark chocolate']];
-function planFor(s){
- const n=day(s), previous=starts.filter(x=>x<=s).at(-1), next=starts.find(x=>x>s);
- const elapsed=previous?n-day(previous):null;
- // The week before a known start is retrospective context, never a forecast.
- const pre=!!next&&day(next)-n<=7;
- const start=elapsed===0, recent=elapsed!==null&&elapsed>0&&elapsed<5;
- const physical=score(n,23), emotional=score(n,28), intellectual=score(n,33);
- const rotation=((n-day(SEED))%7+7)%7;
- let title, context, work, movement, wellbeing, foods, tea, gut, shortWork, shortMove;
- if(pre){
-  title='Make space for a quieter day';
-  context='The week before a recorded period start. You have reported bloating, lower motivation and less social energy here; symptoms can vary.';
-  work='Keep one clear priority. Independent projects, CRM, admin, follow-ups or automations; ease optional social commitments if your usual premenstrual symptoms are present.';
-  movement='Make room for extra easy walks. Add gentle Pilates or stretching if it feels good; adjust training around bloating and fatigue.';
-  wellbeing='A quieter evening, breathing or meditation, and a steady bedtime. Leave some breathing room between commitments.';
-  foods=['Protein','Cooked vegetables','Soup','Oats','Kiwi','Dark chocolate'];tea=['Rooibos','Chamomile','Ginger'][rotation%3];
-  gut='Fluids, smaller portions if bloated, and a gentle post-meal walk. Add fibre gradually; choose kefir or yoghurt only if tolerated.';
-  shortWork='Independent work · one priority';shortMove='Extra easy walks';
- }else if(start||recent){
-  title=start?'Motivation returning · comfort first':'Room for work, room for recovery';
-  context=start?'Recorded period start. Your usual pattern is cramps and nausea, with your work ethic returning.':`Day ${elapsed+1} since a recorded start. This comfort-focused plan uses your reported period pattern; it does not assume you are still bleeding.`;
-  work='Use any returning motivation for one useful revenue task, content preparation or familiar follow-ups. Keep breaks flexible around cramps or nausea.';
-  movement='An easy walk and gentle stretching. Pilates or your usual strength session only if comfortable; the graph is never a reason to push through symptoms.';
-  wellbeing='If crampy, try a warm bath or a wrapped heat pad. Take breaks and keep your evening gentle if you need recovery.';
-  foods=['Protein',...foodRotation[rotation].filter(x=>x!=='Protein'),'Soup'];tea=['Ginger','Chamomile','Rooibos'][rotation%3];
-  gut='Regular food and fluids; smaller portions if nauseous. Kiwi, oats or cooked vegetables if they suit your digestion.';
-  shortWork='One useful task · flexible breaks';shortMove='Walk or gentle Pilates';
- }else{
-  title='A flexible day, led by how you feel';
-  context=previous?`Day ${elapsed+1} since a recorded start. Current symptoms and phase are unknown; this is a flexible plan, not a phase prediction.`:'No period start recorded on or before this date. This plan uses general wellbeing options and an optional model prompt.';
-  work=intellectual>=7?'If you feel focused, use a block for strategy, planning or a new project. Keep a familiar task as a lighter alternative.':emotional>=7?'If you feel sociable, make room for a conversation, prospecting or content filming. Independent follow-ups are an equally useful alternative.':'Choose a manageable block for familiar follow-ups, content preparation or finishing an existing project.';
-  const weekday=new Date(n*DAY).getUTCDay();
-  movement=weekday===0||weekday===3?'A walk and optional gentle Pilates or mobility. Keep it comfortable and leave room for recovery.':'Your usual strength, Pilates or cardio session if you feel well, plus a walk. Adjust effort to your actual energy and recovery.';
-  wellbeing='Daylight, a little creative time or connection if wanted, and a consistent bedtime. Protect space to recover.';
-  foods=foodRotation[rotation];tea=['Rooibos','Ginger','Chamomile','Peppermint if tolerated'][rotation%4];
-  gut='Steady hydration, regular food and fibre built up gradually. Consider kiwi, oats, yoghurt or kefir if tolerated, and a short walk after food.';
-  shortWork=intellectual>=7?'Optional strategy / project block':emotional>=7?'Optional conversations / content':'Follow-ups / finish a project';
-  shortMove=weekday===0||weekday===3?'Walk + optional Pilates':'Usual training if comfortable + walk';
- }
- const levels=rhythms.map(([,period])=>value(n,period));
- const lead=levels[2]>=levels[1]&&levels[2]>=levels[0]?'intellectual':levels[1]>=levels[0]?'emotional':'physical';
- const nudge=lead==='intellectual'?'The intellectual curve is highest: an optional prompt to make space for planning if you feel focused.':lead==='emotional'?'The emotional curve is highest: an optional prompt for connection if you actually want it.':'The physical curve is highest: an optional prompt to make room for enjoyable movement if you feel well.';
- return {title,context,work,movement,wellbeing,foods,tea,gut,shortWork,shortMove,nudge,pre,start,recent};
-}
 function renderPlan(){
- const p=planFor(selected), n=day(selected);
- root.querySelector('#energy-plan-date').textContent=(selected===today()?'Today · ':'')+format(selected);
- const row=(label,body)=>`<div class="energy-plan-row"><h3>${label}</h3><div>${body}</div></div>`;
- root.querySelector('#energy-day-plan').innerHTML=`<h3 class="energy-plan-title">${p.title}</h3><p class="energy-context">${p.context}${selected>today()?' Future view: a newly logged start may change this plan.':''}</p>${row('Work',`<p>${p.work}</p>`)}${row('Movement',`<p>${p.movement}</p>`)}${row('Holistic wellbeing',`<p>${p.wellbeing}</p>`)}${row('Foods',tags(p.foods))}${row('Tea',tags([p.tea]))}${row('Gut comfort',`<p>${p.gut}</p>`)}<p class="energy-note energy-nudge"><strong>Optional biorhythm prompt</strong> · ${p.nudge} ${p.pre||p.start||p.recent?'Your reported cycle symptoms take priority; keep the comfort-focused plan above if they are present.':'If premenstrual bloating, low motivation or low social energy return, switch to independent work and extra walks, whatever the curves show.'}</p>`;
- const week=Array.from({length:7},(_,i)=>iso(n+i)).filter(s=>s<='2100-12-31');
- root.querySelector('#energy-week-intro').textContent=`${format(selected)} – ${format(week.at(-1))}. ${p.start||p.recent?'Start gently, use returning motivation when it is there, and leave space for comfort and recovery.':'Keep a mix of focused work, movement and recovery. If your usual premenstrual symptoms arrive, make the week quieter with more walks and independent work.'} These are suggestions, not predictions of how you will feel.`;
- root.querySelector('#energy-week-plan').innerHTML=`<div class="energy-week-list">${week.map(s=>{const q=planFor(s);return `<button type="button" class="energy-week-day" data-energy-date="${s}" aria-label="See plan for ${format(s)}" aria-current="${s===selected?'date':'false'}"><span class="energy-week-date">${new Date(day(s)*DAY).toLocaleDateString('en-GB',{timeZone:'UTC',weekday:'short',day:'numeric',month:'short'})}<small>${q.pre?'Before a recorded start':q.start?'Recorded start':q.recent?'After recorded start':'Phase unknown'}</small></span><span><strong>Work</strong> ${q.shortWork}<br><strong>Move</strong> ${q.shortMove}</span><span><strong>Foods</strong> ${q.foods.slice(0,3).join(' · ')}<br><strong>Tea</strong> ${q.tea}</span></button>`;}).join('')}</div>`;
+ const n=day(selected), week=Array.from({length:7},(_,i)=>iso(n+i)).filter(s=>s<='2100-12-31');
+ const previous=starts.filter(s=>s<=selected).at(-1), next=starts.find(s=>s>selected);
+ const elapsed=previous?n-day(previous):null;
+ const preDays=week.filter(s=>{const upcoming=starts.find(x=>x>s);return upcoming&&day(upcoming)-day(s)<=7;}).length;
+ const hasStart=week.some(s=>starts.includes(s));
+ const comfort=hasStart||(elapsed!==null&&elapsed<5);
+ // Premenstrual context is only shown retrospectively before a recorded start.
+ const pre=!comfort&&preDays>=3;
+ const averages=rhythms.map(([,period])=>week.reduce((sum,s)=>sum+(value(day(s),period)+1)*5,0)/week.length);
+ const [physical,emotional,intellectual]=averages;
+ const short=s=>new Date(day(s)*DAY).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short'});
+ root.querySelector('#energy-plan-date').textContent=`${short(selected)} — ${short(week.at(-1))} ${new Date(n*DAY).getUTCFullYear()}`;
+ const periodLabel=elapsed===0?'Period Day 1':elapsed!==null?`Cycle Day ${elapsed+1}`:'Cycle day unknown';
+ const phaseLabel=elapsed===0?'Menstrual · start recorded':'Phase not confirmed';
+ const countdown=next?`Next recorded start in ${day(next)-n} days`:'Next period · timing unknown';
+ root.querySelector('#energy-cycle-pills').innerHTML=`<span class="energy-cycle-pill">${periodLabel}</span><span class="energy-cycle-pill">${phaseLabel}</span><span class="energy-cycle-pill">${countdown}</span>`;
+ root.querySelector('#energy-week-mood').textContent=pre?'You may notice more bloating and less social energy before your recorded start. Make this a quieter week.':comfort?'Motivation can return while your body wants comfort. You may notice cramps or nausea near your period start.':'Keep space for both momentum and rest. If bloating or premenstrual fatigue arrives, choose the softer version of your week.';
+ const diet=comfort?['High-protein foods','Iron-rich foods + citrus','Soup · dark chocolate','Ginger or chamomile tea']:pre?['Regular, nourishing food','Cooked veg · oats','Dark chocolate','Rooibos or ginger tea']:['High-protein foods','Colourful fruit + greens','Nuts · seeds · dark chocolate','Rooibos or green tea, if tolerated'];
+ const movement=comfort?['More walks','Slow movement · gentle Pilates','Strength if comfortable']:pre?['More walks','Slow movement','Stretch · soften · recover']:physical>=6.5?['Feeling strong?','Your usual strength sessions','Try a PB only if well recovered','Keep a walk in your day']:['Walks + Pilates','Slow movement','Train to how you feel'];
+ const gut=pre?['Bloating may show up','Gentle post-meal walks','Kiwi · oats · water','Smaller portions if easier']:comfort?['Small portions if nauseous','Kiwi before bed, if you like','Fluids · gentle walks','Kefir if tolerated']:['Kiwi before bed, if you like','Fibre, built up gently','Water · post-meal walks','Kefir if tolerated'];
+ const spiritual=pre||comfort?['Turn inwards','Meditation · quiet evenings','Sunlight','Get to the beach, if it feels good']:['Get to the beach','Sunlight · fresh air','Meditation','Make room to just be'];
+ let work;
+ if(pre)work=['Admin focus','Independent work · automations','Fewer optional meetings','Protect your quiet time'];
+ else if(comfort)work=['Use returning motivation','Content prep · familiar follow-ups','Flexible breaks','Coaching calls if you feel up to it'];
+ else if(emotional>=6.5)work=['If your energy feels high','Book in more coaching calls','Content filming · meetings','Leave breathing room'];
+ else if(intellectual>=6.5)work=['If you feel focused','Strategy · content planning','Deep work · build systems','Coaching calls when you feel ready'];
+ else work=['Admin focus','Follow-ups · finish a project','Batch the familiar tasks','Coaching calls when you feel ready'];
+ const tile=(name,key,kicker,lines)=>`<article class="energy-tile energy-tile-${key}"><div class="energy-tile-label">${name}</div><div class="energy-tile-rule" aria-hidden="true"></div><h3>${lines[0]}</h3><div class="energy-tile-words">${lines.slice(1).map(line=>`<p>${line}</p>`).join('')}</div><div class="energy-tile-kicker">${kicker}</div></article>`;
+ root.querySelector('#energy-tiles').innerHTML=tile('Diet','diet','Nourish',diet)+tile('Movement','movement','Move with yourself',movement)+tile('Gut Health','gut','A little comfort',gut)+tile('Spiritual','spiritual','Come back to yourself',spiritual)+tile('Work','work','Make space for what matters',work);
 }
-root.addEventListener('click',e=>{const button=e.target.closest('[data-energy-date]');if(button)select(button.dataset.energyDate);});
+root.querySelector('#energy-week-prev').onclick=()=>select(iso(day(selected)-7));
+root.querySelector('#energy-week-next').onclick=()=>select(iso(day(selected)+7));
 function render(){
 input.value=selected;root.querySelector('#energy-date-heading').textContent=format(selected);
 const n=day(selected), previous=starts.filter(s=>s<=selected).at(-1);
