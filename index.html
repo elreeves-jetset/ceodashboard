@@ -992,6 +992,7 @@ h1{font-size:clamp(28px,4vw,40px);letter-spacing:-1.2px;margin:5px 0 10px}h2{fon
 <style>
 .reset-hero{background:linear-gradient(120deg,#feeff5,#eef9f2);padding:28px;border-radius:22px;margin-bottom:20px}.reset-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0}.reset-steps button{padding:16px 10px;border:1px solid var(--border);border-radius:14px;background:white;color:var(--text2);font:inherit;font-weight:700;cursor:pointer}.reset-steps button[aria-pressed="true"]{background:var(--pk-deep);color:white;border-color:var(--pk-deep)}.reset-momentum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}.reset-momentum div{padding:18px;background:var(--gn-bg);border-radius:16px}.reset-momentum strong{display:block;font-size:28px;color:var(--gn-deep)}.reset-momentum span{font-size:13px}.reset-next{margin-top:20px!important;background:var(--pk-deep)!important;color:white!important;padding:12px 18px!important}.reset-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.reset-star{display:flex;gap:8px;align-items:center;margin-top:16px}.reset-star input{width:auto}.planner-section[hidden]{display:none!important}@media(max-width:600px){.reset-hero{padding:20px}.reset-steps button{font-size:12px;padding:12px 6px}.reset-momentum{gap:6px}.reset-momentum div{padding:12px 8px}.reset-momentum strong{font-size:24px}}
 </style>
+<link rel="stylesheet" href="energy.css">
 </head>
 <body>
 
@@ -1027,9 +1028,11 @@ h1{font-size:clamp(28px,4vw,40px);letter-spacing:-1.2px;margin:5px 0 10px}h2{fon
     <span class="app-tab-icon">📅</span>
     <span class="app-tab-label">Monthly</span>
   </button>
+  <button class="app-tab" data-view="energy" onclick="switchView('energy')"><span class="app-tab-icon" aria-hidden="true">∿</span><span class="app-tab-label">Energy &amp; Cycle</span></button>
 </nav>
 
 <main>
+<div class="view" id="view-energy"></div>
 
 
 <!-- ══════════════════════════════════════ SETTINGS ══════════════════════════════════════ -->
@@ -4896,5 +4899,6 @@ schedule();
 
 </script>
 <!-- DASHBOARD_SYNC_END -->
+<script src="energy.js"></script>
 </body>
 </html>
